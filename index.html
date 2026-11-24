@@ -783,6 +783,65 @@
       cursor: pointer;
     }
 
+
+    .payment-notice {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .qr-img {
+      width: 190px;
+      max-width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+
+    .btn-save-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-save-qr:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -860,7 +919,7 @@
           <h3 id="addrTitle"></h3>
           <p id="addrBody"></p>
           <a id="addrLink" class="info-link" target="_blank" rel="noopener noreferrer"
-             href="https://www.google.com/maps/search/?api=1&query=Gerai+Makan+Surau+Taman+Seroja+Persiaran+Seroja+Indah+81200+Johor+Bahru">
+             href="https://www.google.com/maps/place/zadsignature/@1.5058979,103.6997077,17z/data=!3m1!4b1!4m6!3m5!1s0x31da73c0384dea75:0x8e81b4c168fdc27b!8m2!3d1.5058979!4d103.6997077!16s%2Fg%2F11z_g_ldt1">
           </a>
         </div>
 
@@ -934,6 +993,17 @@
           <label id="notesLabel" class="form-label" for="custNotes"></label>
           <input id="custNotes" class="form-input" type="text" />
         </div>
+
+        <div class="payment-notice">
+          <ul class="notice-list">
+            <li id="prepTimeNotice"></li>
+            <li id="depositNotice"></li>
+          </ul>
+          <div class="qr-box">
+            <img src="qr.jpeg" alt="DuitNow QR Payment" class="qr-img" />
+            <a id="saveQrBtn" href="qr.jpeg" download="ZAD-SIGNATURE-QR.jpeg" class="btn-save-qr"></a>
+          </div>
+        </div>
       </div>
 
       <div class="modal-footer">
@@ -980,7 +1050,7 @@
         addrBody: "No. 4, Gerai Makan Surau Taman Seroja,<br />Persiaran Seroja Indah, 81200 Johor Bahru,<br />Johor Darul Ta'zim",
         addrLink: "Buka di Google Maps →",
         hoursTitle: "🕒 Waktu Operasi",
-        hoursBody: "Setiap hari:<br /><strong>12:00 tengah malam – 6:00 petang</strong>",
+        hoursBody: "Setiap hari:<br /><strong>11:00 pagi – 11:00 malam</strong>",
         hoursExtra: "Mandi, Kabsa, Kebab, Kofta, Tagine, Burger & Sosej.",
         contactTitle: "💬 Tempahan & Hubungi",
         contactPhoneLabel: "WhatsApp / Telefon:",
@@ -1017,6 +1087,9 @@
         waName: "Nama",
         waAddress: "Alamat",
         waNotes: "Catatan",
+        prepTimeNotice: "⏱️ Pesanan anda akan siap dalam anggaran <strong>30 minit</strong> (bergantung kepada jumlah pesanan semasa).",
+        depositNotice: "💳 <strong>Penting:</strong> Penyediaan pesanan hanya akan dimulakan selepas pembayaran deposit atau bayaran penuh melalui <strong>DuitNow QR</strong> di bawah. Sila hantar resit pembayaran di WhatsApp.",
+        saveQrBtn: "⬇️ Simpan Gambar QR (Untuk Imbas dari Galeri)",
         waThanks: "Terima kasih!"
       },
       ar: {
@@ -1041,7 +1114,7 @@
         addrBody: "No. 4, Gerai Makan Surau Taman Seroja,<br />Persiaran Seroja Indah, 81200 Johor Bahru,<br />Johor Darul Ta'zim",
         addrLink: "← افتح الموقع على خرائط جوجل",
         hoursTitle: "🕒 مواعيد العمل",
-        hoursBody: "يومياً:<br /><strong>12:00 منتصف الليل – 6:00 مساءً</strong>",
+        hoursBody: "يومياً:<br /><strong>11:00 صباحاً – 11:00 مساءً</strong>",
         hoursExtra: "مندي، كبسة، كباب، كفتة، طواجن، برجر وسجق.",
         contactTitle: "💬 الحجز والتواصل",
         contactPhoneLabel: "واتساب / هاتف:",
@@ -1078,6 +1151,9 @@
         waName: "الاسم",
         waAddress: "العنوان",
         waNotes: "ملاحظات",
+        prepTimeNotice: "⏱️ سيكون طلبك جاهزاً خلال <strong>نصف ساعة (30 دقيقة)</strong> تقريباً حسب ضغط الشغل.",
+        depositNotice: "💳 <strong>ملاحظة هامة:</strong> لن يبدأ تجهيز الطلب إلا بعد دفع <strong>عربون أو كامل قيمة الطلب</strong> عبر الـ QR كود بالأسفل وإرسال إيصال الدفع على الواتساب.",
+        saveQrBtn: "⬇️ حفظ صورة الـ QR (للدفع من الاستوديو)",
         waThanks: "شكراً لكم!"
       }
     };
@@ -1303,6 +1379,9 @@
       document.getElementById("totalLabel").textContent = tr.totalLabel;
       document.getElementById("waBtnText").textContent = tr.waBtnText;
       document.getElementById("copyOrderBtn").textContent = tr.copyBtnText;
+      document.getElementById("prepTimeNotice").innerHTML = tr.prepTimeNotice;
+      document.getElementById("depositNotice").innerHTML = tr.depositNotice;
+      document.getElementById("saveQrBtn").textContent = tr.saveQrBtn;
 
       renderTabs();
       renderOrderTypes();
