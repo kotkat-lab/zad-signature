@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZAD SIGNATURE — Kabsa & Masakan Arab | Johor Bahru</title>
+  <title>ZAD SIGNATURE — Kabsa &amp; Masakan Arab | Johor Bahru</title>
   <meta name="description" content="ZAD SIGNATURE di Johor Bahru — Gabungan rempah rahsia Yaman, Saudi & Mesir. Pesan Kabsa ZAD, Kabsa Ayam Berempah & Kabsa Camping terus melalui WhatsApp." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #041d15;
@@ -48,17 +49,57 @@
         radial-gradient(circle at 100% 100%, rgba(14, 66, 49, 0.4) 0%, transparent 50%);
     }
 
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
+    /* Language Switcher Bar */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      max-width: 780px;
+      margin: 0 auto 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(4, 29, 21, 0.85);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: #041d15;
+    }
+
     /* Header / Hero */
     .hero {
       position: relative;
       text-align: center;
-      padding: 40px 18px 34px;
+      padding: 20px 18px 34px;
       border-bottom: 1px solid var(--gold-dim);
       background: linear-gradient(180deg, rgba(6, 40, 29, 0.95) 0%, rgba(4, 29, 21, 0.98) 100%);
     }
@@ -74,8 +115,8 @@
     }
 
     .logo-wrap {
-      width: 128px;
-      height: 128px;
+      width: min(250px, 70vw);
+      height: min(250px, 70vw);
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
@@ -91,6 +132,11 @@
       margin-bottom: 8px;
     }
 
+    html[dir="rtl"] .brand-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      letter-spacing: 0;
+    }
+
     .brand-tagline {
       font-size: 0.95rem;
       color: var(--text-muted);
@@ -103,9 +149,9 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px 14px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--gold-light);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       margin-bottom: 18px;
     }
 
@@ -131,7 +177,7 @@
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid var(--gold-border);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       text-decoration: none;
       transition: background 0.2s ease, transform 0.2s ease;
     }
@@ -159,9 +205,14 @@
       margin-bottom: 6px;
     }
 
+    html[dir="rtl"] .section-title {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
     .section-sub {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     /* Category Filter Tabs */
@@ -246,14 +297,13 @@
 
     .cat-pill {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--gold-light);
       background: rgba(212, 175, 55, 0.13);
       border: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
@@ -272,12 +322,13 @@
       color: var(--gold-light);
       white-space: nowrap;
       padding-top: 2px;
+      direction: ltr;
     }
 
     .item-desc {
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .card-actions {
@@ -314,6 +365,7 @@
       border: 1px solid var(--gold-border);
       border-radius: 999px;
       padding: 4px 6px;
+      direction: ltr;
     }
 
     .qty-btn {
@@ -374,7 +426,7 @@
     }
 
     .info-card h3 {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--gold-light);
       margin-bottom: 8px;
       display: flex;
@@ -386,7 +438,7 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       text-decoration: none;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .info-link {
@@ -402,7 +454,7 @@
       text-align: center;
       padding: 30px 18px 20px;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       border-top: 1px solid rgba(212, 175, 55, 0.15);
       margin-top: 32px;
     }
@@ -438,7 +490,7 @@
     }
 
     .cart-summary-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -446,6 +498,8 @@
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--gold-light);
+      direction: ltr;
+      display: inline-block;
     }
 
     .btn-checkout {
@@ -521,8 +575,13 @@
       letter-spacing: 0.06em;
     }
 
+    html[dir="rtl"] .modal-title {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
     .modal-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -597,9 +656,11 @@
     }
 
     .cart-item-calc {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 3px;
+      direction: ltr;
+      display: inline-block;
     }
 
     .cart-item-calc strong {
@@ -613,7 +674,7 @@
     }
 
     .form-label {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--gold-light);
       font-weight: 600;
     }
@@ -684,6 +745,7 @@
     .total-row strong {
       font-size: 1.35rem;
       color: var(--gold-light);
+      direction: ltr;
     }
 
     .btn-wa-direct {
@@ -749,40 +811,27 @@
 
   <!-- HERO -->
   <header class="hero">
+    <div class="top-bar">
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button id="btnLangMs" class="lang-btn active" type="button" onclick="setLanguage('ms')">Bahasa Melayu</button>
+        <button id="btnLangAr" class="lang-btn" type="button" onclick="setLanguage('ar')">العربية</button>
+      </div>
+    </div>
+
     <div class="hero-frame">
       <div class="logo-wrap" aria-label="Logo ZAD SIGNATURE">
-        <svg viewBox="0 0 200 200" width="128" height="128" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f7e199" />
-              <stop offset="50%" stop-color="#d4af37" />
-              <stop offset="100%" stop-color="#a88221" />
-            </linearGradient>
-          </defs>
-          <circle cx="100" cy="100" r="94" fill="#06281d" stroke="url(#goldGrad)" stroke-width="2.5" />
-          <circle cx="100" cy="100" r="86" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.7" />
-          <text x="100" y="96" text-anchor="middle" fill="url(#goldGrad)" font-family="'Amiri', serif" font-size="68" font-weight="700">زاد</text>
-          <path d="M58 112 Q100 120 142 112" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M96 105 Q100 96 104 105" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" />
-          <text x="100" y="150" text-anchor="middle" fill="url(#goldGrad)" font-family="'Cinzel', serif" font-size="30" font-weight="700" letter-spacing="6">ZAD</text>
-        </svg>
+        <img src="logo.jpg" alt="ZAD SIGNATURE Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.5px solid rgba(212, 175, 55, 0.35); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);" />
       </div>
 
-      <h1 class="brand-title">ZAD SIGNATURE</h1>
-      <p class="brand-tagline">
-        Gabungan rempah rahsia Yaman, Saudi &amp; Mesir di Johor Bahru. Rasa yang hangat dan mesra — bagaikan bersama keluarga.
-      </p>
+      <h1 id="brandTitle" class="brand-title">ZAD SIGNATURE</h1>
+      <p id="brandTagline" class="brand-tagline"></p>
 
-      <div class="pillars">
-        <span>✦ Bahan Segar</span>
-        <span>✦ Dimasak Sepenuh Hati</span>
-        <span>✦ Pengalaman Mewah</span>
-      </div>
+      <div id="pillars" class="pillars"></div>
 
       <div class="hero-badges">
-        <a href="#menu" class="badge">🍽️ Lihat Menu</a>
-        <a href="tel:+60132235645" class="badge">📞 013-223 5645</a>
-        <a href="#lokasi" class="badge">📍 Taman Seroja, JB</a>
+        <a id="badgeMenu" href="#menu" class="badge"></a>
+        <a href="tel:+60132235645" class="badge" dir="ltr">📞 013-223 5645</a>
+        <a id="badgeLoc" href="#lokasi" class="badge"></a>
       </div>
     </div>
   </header>
@@ -791,16 +840,11 @@
   <main class="container">
     <section id="menu" class="section">
       <div class="section-header">
-        <h2 class="section-title">MENU ISTIMEWA ZAD</h2>
-        <p class="section-sub">Pilih hidangan kegemaran anda dan hantar pesanan terus melalui WhatsApp</p>
+        <h2 id="menuTitle" class="section-title"></h2>
+        <p id="menuSub" class="section-sub"></p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Kategori Menu">
-        <button class="tab-btn active" data-cat="semua">Semua (9)</button>
-        <button class="tab-btn" data-cat="individu">Hidangan Individu</button>
-        <button class="tab-btn" data-cat="kongsi">Kongsi &amp; Keluarga</button>
-        <button class="tab-btn" data-cat="camping">Kabsa Camping</button>
-      </div>
+      <div id="tabsContainer" class="tabs" role="tablist" aria-label="Kategori Menu"></div>
 
       <div id="menuGrid" class="menu-grid"></div>
     </section>
@@ -808,60 +852,47 @@
     <!-- INFO SECTION -->
     <section id="lokasi" class="section">
       <div class="section-header">
-        <h2 class="section-title">LOKASI &amp; MAKLUMAT</h2>
+        <h2 id="infoTitle" class="section-title"></h2>
       </div>
 
       <div class="info-grid">
         <div class="info-card">
-          <h3>📍 Alamat</h3>
-          <p>
-            No. 4, Gerai Makan Surau Taman Seroja,<br />
-            Persiaran Seroja Indah, 81200 Johor Bahru,<br />
-            Johor Darul Ta'zim
-          </p>
-          <a class="info-link" target="_blank" rel="noopener noreferrer"
+          <h3 id="addrTitle"></h3>
+          <p id="addrBody"></p>
+          <a id="addrLink" class="info-link" target="_blank" rel="noopener noreferrer"
              href="https://www.google.com/maps/search/?api=1&query=Gerai+Makan+Surau+Taman+Seroja+Persiaran+Seroja+Indah+81200+Johor+Bahru">
-            Buka di Google Maps →
           </a>
         </div>
 
         <div class="info-card">
-          <h3>🕒 Waktu Operasi</h3>
-          <p>Setiap hari:<br /><strong>12:00 tengah malam – 6:00 petang</strong></p>
-          <p style="margin-top:8px;">Mandi, Kabsa, Kebab, Kofta, Tagine, Burger &amp; Sosej.</p>
+          <h3 id="hoursTitle"></h3>
+          <p id="hoursBody"></p>
+          <p id="hoursExtra" style="margin-top:8px;"></p>
         </div>
 
         <div class="info-card">
-          <h3>💬 Tempahan &amp; Hubungi</h3>
-          <p>WhatsApp / Telefon:<br /><a href="tel:+60132235645"><strong>013-223 5645</strong></a></p>
-          <a class="info-link" target="_blank" rel="noopener noreferrer"
-             href="https://wa.me/60132235645?text=Assalamualaikum%20ZAD%20Signature%2C%20saya%20ingin%20bertanya%20tentang%20menu.">
-            Chat di WhatsApp →
-          </a><br />
-          <a class="info-link" target="_blank" rel="noopener noreferrer"
-             href="https://www.facebook.com/search/top?q=Restaurant%20Zad%20Signature">
-            Facebook: Restaurant Zad Signature →
-          </a>
+          <h3 id="contactTitle"></h3>
+          <p><span id="contactPhoneLabel"></span><br /><a href="tel:+60132235645" dir="ltr"><strong>013-223 5645</strong></a></p>
+          <a id="contactWaLink" class="info-link" target="_blank" rel="noopener noreferrer" href="#"></a><br />
+          <a id="contactFbLink" class="info-link" target="_blank" rel="noopener noreferrer"
+             href="https://www.facebook.com/search/top?q=Restaurant%20Zad%20Signature"></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 ZAD SIGNATURE • Johor Bahru, Malaysia</p>
+    <p id="footerText"></p>
   </footer>
 
   <!-- FLOATING CART BAR -->
   <div id="cartBar" class="cart-bar" aria-live="polite">
     <div class="cart-bar-inner">
       <div>
-        <div id="cartCountLabel" class="cart-summary-label">0 hidangan dipilih</div>
+        <div id="cartCountLabel" class="cart-summary-label"></div>
         <div id="cartTotalBar" class="cart-summary-total">RM 0.00</div>
       </div>
-      <button id="openModalBtn" class="btn-checkout" type="button">
-        <span>Semak &amp; Hantar Pesanan</span>
-        <span>→</span>
-      </button>
+      <button id="openModalBtn" class="btn-checkout" type="button"></button>
     </div>
   </div>
 
@@ -870,48 +901,44 @@
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h3 id="modalTitle" class="modal-title">SEMAKAN PESANAN</h3>
-          <p class="modal-subtitle">ZAD SIGNATURE • Pesanan WhatsApp</p>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
         </div>
-        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Tutup">✕</button>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
         <div class="cart-list-header">
-          <span>Hidangan Dipilih</span>
-          <button id="clearCartBtn" class="btn-clear" type="button">Kosongkan Troli</button>
+          <span id="selectedLabel"></span>
+          <button id="clearCartBtn" class="btn-clear" type="button"></button>
         </div>
 
         <div id="cartItemsList" class="cart-items"></div>
 
         <div class="form-group">
-          <label class="form-label" for="custName">Nama Anda (Disyorkan)</label>
-          <input id="custName" class="form-input" type="text" placeholder="Contoh: Ahmad / Nurul" />
+          <label id="nameLabel" class="form-label" for="custName"></label>
+          <input id="custName" class="form-input" type="text" />
         </div>
 
         <div class="form-group">
-          <span class="form-label">Jenis Pesanan</span>
-          <div class="order-types">
-            <button type="button" class="type-btn active" data-type="Ambil Sendiri">Ambil Sendiri</button>
-            <button type="button" class="type-btn" data-type="Penghantaran">Penghantaran</button>
-            <button type="button" class="type-btn" data-type="Makan di Kedai">Makan di Kedai</button>
-          </div>
+          <span id="orderTypeLabel" class="form-label"></span>
+          <div id="orderTypesContainer" class="order-types"></div>
         </div>
 
         <div id="addressGroup" class="form-group" style="display: none;">
-          <label class="form-label" for="custAddress">Alamat Penghantaran</label>
-          <textarea id="custAddress" class="form-textarea" rows="2" placeholder="Masukkan alamat penuh penghantaran anda..."></textarea>
+          <label id="addressLabel" class="form-label" for="custAddress"></label>
+          <textarea id="custAddress" class="form-textarea" rows="2"></textarea>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="custNotes">Catatan Tambahan (Pilihan)</label>
-          <input id="custNotes" class="form-input" type="text" placeholder="Contoh: Kurang pedas, tambah sos..." />
+          <label id="notesLabel" class="form-label" for="custNotes"></label>
+          <input id="custNotes" class="form-input" type="text" />
         </div>
       </div>
 
       <div class="modal-footer">
         <div class="total-row">
-          <span>Jumlah Keseluruhan</span>
+          <span id="totalLabel"></span>
           <strong id="modalTotal">RM 0.00</strong>
         </div>
 
@@ -919,12 +946,10 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.031 2C6.502 2 2 6.49 2 12.011c0 1.766.462 3.49 1.341 5.012L2 22l5.115-1.341A9.97 9.97 0 0 0 12.031 22c5.528 0 10.02-4.49 10.02-10.011C22.051 6.49 17.559 2 12.031 2zm5.84 14.129c-.245.689-1.434 1.318-1.983 1.396-.509.072-1.168.103-1.883-.125-.433-.138-.99-.322-1.703-.63-2.996-1.294-4.953-4.316-5.102-4.516-.15-.2-1.219-1.622-1.219-3.094 0-1.472.771-2.196 1.045-2.495.274-.3.598-.374.798-.374.199 0 .399.002.573.011.184.009.431-.07.674.515.249.599.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.175-.315.39-.449.524-.15.149-.306.311-.131.611.175.3.776 1.281 1.667 2.076 1.146 1.022 2.112 1.339 2.411 1.488.3.15.474.125.649-.075.175-.2.748-.873.948-1.173.2-.3.399-.25.673-.15.275.1 1.746.823 2.045.973.3.15.499.225.574.349.075.125.075.724-.17 1.413z"/>
           </svg>
-          <span>Hantar Pesanan melalui WhatsApp</span>
+          <span id="waBtnText"></span>
         </a>
 
-        <button id="copyOrderBtn" class="btn-copy-order" type="button">
-          📋 Salin Teks Pesanan (Pilihan Alternatif)
-        </button>
+        <button id="copyOrderBtn" class="btn-copy-order" type="button"></button>
       </div>
     </div>
   </div>
@@ -932,88 +957,279 @@
   <script>
     const WHATSAPP_NUMBER = "60132235645";
 
+    const I18N = {
+      ms: {
+        dir: "ltr",
+        pageTitle: "ZAD SIGNATURE — Kabsa & Masakan Arab | Johor Bahru",
+        brandTitle: "ZAD SIGNATURE",
+        brandTagline: "Gabungan rempah rahsia Yaman, Saudi & Mesir di Johor Bahru. Rasa yang hangat dan mesra — bagaikan bersama keluarga.",
+        pillars: ["✦ Bahan Segar", "✦ Dimasak Sepenuh Hati", "✦ Pengalaman Mewah"],
+        badgeMenu: "🍽️ Lihat Menu",
+        badgeLoc: "📍 Taman Seroja, JB",
+        menuTitle: "MENU ISTIMEWA ZAD",
+        menuSub: "Pilih hidangan kegemaran anda dan hantar pesanan terus melalui WhatsApp",
+        tabs: {
+          semua: "Semua (9)",
+          individu: "Hidangan Individu",
+          kongsi: "Kongsi & Keluarga",
+          camping: "Kabsa Camping"
+        },
+        addBtn: "+ Tambah",
+        infoTitle: "LOKASI & MAKLUMAT",
+        addrTitle: "📍 Alamat",
+        addrBody: "No. 4, Gerai Makan Surau Taman Seroja,<br />Persiaran Seroja Indah, 81200 Johor Bahru,<br />Johor Darul Ta'zim",
+        addrLink: "Buka di Google Maps →",
+        hoursTitle: "🕒 Waktu Operasi",
+        hoursBody: "Setiap hari:<br /><strong>12:00 tengah malam – 6:00 petang</strong>",
+        hoursExtra: "Mandi, Kabsa, Kebab, Kofta, Tagine, Burger & Sosej.",
+        contactTitle: "💬 Tempahan & Hubungi",
+        contactPhoneLabel: "WhatsApp / Telefon:",
+        contactWaLink: "Chat di WhatsApp →",
+        contactWaQuery: "Assalamualaikum ZAD Signature, saya ingin bertanya tentang menu.",
+        contactFbLink: "Facebook: Restaurant Zad Signature →",
+        footerText: "© 2026 ZAD SIGNATURE • Johor Bahru, Malaysia",
+        itemsSelected: (n) => `${n} hidangan dipilih`,
+        checkoutBtn: "Semak & Hantar Pesanan →",
+        modalTitle: "SEMAKAN PESANAN",
+        modalSubtitle: "ZAD SIGNATURE • Pesanan WhatsApp",
+        selectedLabel: "Hidangan Dipilih",
+        clearCart: "Kosongkan Troli",
+        nameLabel: "Nama Anda (Disyorkan)",
+        namePlaceholder: "Contoh: Ahmad / Nurul",
+        orderTypeLabel: "Jenis Pesanan",
+        orderTypes: [
+          { key: "pickup", label: "Ambil Sendiri" },
+          { key: "delivery", label: "Penghantaran" },
+          { key: "dinein", label: "Makan di Kedai" }
+        ],
+        addressLabel: "Alamat Penghantaran",
+        addressPlaceholder: "Masukkan alamat penuh penghantaran anda...",
+        notesLabel: "Catatan Tambahan (Pilihan)",
+        notesPlaceholder: "Contoh: Kurang pedas, tambah sos...",
+        totalLabel: "Jumlah Keseluruhan",
+        waBtnText: "Hantar Pesanan melalui WhatsApp",
+        copyBtnText: "📋 Salin Teks Pesanan (Pilihan Alternatif)",
+        toastCopied: "Teks pesanan telah disalin!",
+        waGreeting: "Assalamualaikum ZAD SIGNATURE!",
+        waIntro: "Saya ingin membuat pesanan:",
+        waTotal: "Jumlah Keseluruhan",
+        waType: "Jenis Pesanan",
+        waName: "Nama",
+        waAddress: "Alamat",
+        waNotes: "Catatan",
+        waThanks: "Terima kasih!"
+      },
+      ar: {
+        dir: "rtl",
+        pageTitle: "زاد سيجنتشر — كبسة ومأكولات عربية | جوهور باهرو",
+        brandTitle: "زاد سيجنتشر — ZAD",
+        brandTagline: "خلطة بهارات خاصة تجمع بين المذاق اليمني والسعودي والمصري في جوهور باهرو. طعم دافئ وأصيل كأنك وسط عائلتك.",
+        pillars: ["✦ مكونات طازجة", "✦ يُطهى بشغف", "✦ تجربة فاخرة"],
+        badgeMenu: "🍽️ تصفح المنيو",
+        badgeLoc: "📍 تامان سيروجا، جوهور باهرو",
+        menuTitle: "قائمة طعام زاد المميزة",
+        menuSub: "اختر وجباتك المفضلة وأرسل طلبك مباشرة عبر واتساب",
+        tabs: {
+          semua: "الكل (9)",
+          individu: "وجبات فردية",
+          kongsi: "مشاركة وعائلي",
+          camping: "كبسة كامبينج"
+        },
+        addBtn: "+ إضافة",
+        infoTitle: "الموقع ومعلومات التواصل",
+        addrTitle: "📍 العنوان",
+        addrBody: "No. 4, Gerai Makan Surau Taman Seroja,<br />Persiaran Seroja Indah, 81200 Johor Bahru,<br />Johor Darul Ta'zim",
+        addrLink: "← افتح الموقع على خرائط جوجل",
+        hoursTitle: "🕒 مواعيد العمل",
+        hoursBody: "يومياً:<br /><strong>12:00 منتصف الليل – 6:00 مساءً</strong>",
+        hoursExtra: "مندي، كبسة، كباب، كفتة، طواجن، برجر وسجق.",
+        contactTitle: "💬 الحجز والتواصل",
+        contactPhoneLabel: "واتساب / هاتف:",
+        contactWaLink: "← تواصل معنا عبر واتساب",
+        contactWaQuery: "السلام عليكم مطعم زاد سيجنتشر، أود الاستفسار عن المنيو.",
+        contactFbLink: "← فيسبوك: Restaurant Zad Signature",
+        footerText: "© 2026 ZAD SIGNATURE • جوهور باهرو، ماليزيا",
+        itemsSelected: (n) => `تم اختيار ${n} وجبة`,
+        checkoutBtn: "مراجعة وإرسال الطلب ←",
+        modalTitle: "مراجعة الطلب",
+        modalSubtitle: "زاد سيجنتشر • الطلب عبر واتساب",
+        selectedLabel: "الوجبات المختارة",
+        clearCart: "تفريغ السلة",
+        nameLabel: "الاسم (يُفضل كتابته)",
+        namePlaceholder: "مثال: أحمد / محمد",
+        orderTypeLabel: "نوع الطلب",
+        orderTypes: [
+          { key: "pickup", label: "استلام من المطعم" },
+          { key: "delivery", label: "توصيل (دليفري)" },
+          { key: "dinein", label: "أكل في المطعم" }
+        ],
+        addressLabel: "عنوان التوصيل",
+        addressPlaceholder: "اكتب عنوان التوصيل بالتفصيل...",
+        notesLabel: "ملاحظات إضافية (اختياري)",
+        notesPlaceholder: "مثال: شطة أقل، صوص زيادة...",
+        totalLabel: "الإجمالي الكلي",
+        waBtnText: "إرسال الطلب عبر واتساب",
+        copyBtnText: "📋 نسخ نص الطلب (خيار بديل)",
+        toastCopied: "تم نسخ تفاصيل الطلب بنجاح!",
+        waGreeting: "السلام عليكم مطعم زاد سيجنتشر (ZAD SIGNATURE)!",
+        waIntro: "أرغب في عمل الطلب التالي:",
+        waTotal: "الإجمالي الكلي",
+        waType: "نوع الطلب",
+        waName: "الاسم",
+        waAddress: "العنوان",
+        waNotes: "ملاحظات",
+        waThanks: "شكراً لكم!"
+      }
+    };
+
     const MENU_ITEMS = [
       {
         id: "kabsa-zad-ayam",
-        name: "Kabsa ZAD – Ayam",
         price: 15.00,
         category: "individu",
-        catLabel: "Individu",
-        desc: "Ayam diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        ms: {
+          name: "Kabsa ZAD – Ayam",
+          catLabel: "Individu",
+          desc: "Ayam diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        },
+        ar: {
+          name: "كبسة زاد – دجاج (فردي)",
+          catLabel: "فردي",
+          desc: "دجاج متبل بخلطة البهارات السرية، مطهو على نار هادئة مع أرز بسمتي معطر وصوص خاص."
+        }
       },
       {
         id: "kabsa-ayam-berempah",
-        name: "Kabsa Ayam Berempah",
         price: 14.00,
         category: "individu",
-        catLabel: "Individu",
-        desc: "Nasi basmati bersama ayam diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        ms: {
+          name: "Kabsa Ayam Berempah",
+          catLabel: "Individu",
+          desc: "Nasi basmati bersama ayam diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        },
+        ar: {
+          name: "كبسة دجاج بالبهارات (فردي)",
+          catLabel: "فردي",
+          desc: "أرز بسمتي فاخر مع دجاج متبل ببهارات زاد الخاصة لفتح الشهية."
+        }
       },
       {
         id: "kabsa-zad-half",
-        name: "Kabsa ZAD – 1/2 Ayam",
         price: 28.00,
         category: "kongsi",
-        catLabel: "Kongsi",
-        desc: "Setengah ekor ayam diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        ms: {
+          name: "Kabsa ZAD – 1/2 Ayam",
+          catLabel: "Kongsi",
+          desc: "Setengah ekor ayam diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        },
+        ar: {
+          name: "كبسة زاد – نصف دجاجة",
+          catLabel: "مشاركة",
+          desc: "نصف دجاجة متبلة بالبهارات السرية، مطهوة ببطء مع أرز بسمتي معطر وصوص خاص."
+        }
       },
       {
         id: "kabsa-zad-whole",
-        name: "Kabsa ZAD – 1 Ekor Ayam",
         price: 50.00,
         category: "kongsi",
-        catLabel: "Keluarga",
-        desc: "Seekor ayam penuh diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        ms: {
+          name: "Kabsa ZAD – 1 Ekor Ayam",
+          catLabel: "Keluarga",
+          desc: "Seekor ayam penuh diperap rempah rahsia, dimasak perlahan bersama nasi basmati wangi dan sos istimewa."
+        },
+        ar: {
+          name: "كبسة زاد – دجاجة كاملة",
+          catLabel: "عائلي",
+          desc: "دجاجة كاملة متبلة بالبهارات السرية، مطهوة ببطء مع أرز بسمتي معطر وصوص خاص."
+        }
       },
       {
         id: "kabsa-berempah-half",
-        name: "Kabsa 1/2 Ayam Berempah",
         price: 26.00,
         category: "kongsi",
-        catLabel: "Kongsi",
-        desc: "Nasi basmati bersama setengah ekor ayam diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        ms: {
+          name: "Kabsa 1/2 Ayam Berempah",
+          catLabel: "Kongsi",
+          desc: "Nasi basmati bersama setengah ekor ayam diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        },
+        ar: {
+          name: "كبسة نصف دجاجة بالبهارات",
+          catLabel: "مشاركة",
+          desc: "أرز بسمتي مع نصف دجاجة متبلة ببهارات زاد الخاصة."
+        }
       },
       {
         id: "kabsa-berempah-whole",
-        name: "Kabsa 1 Ekor Ayam Berempah",
         price: 48.00,
         category: "kongsi",
-        catLabel: "Keluarga",
-        desc: "Nasi basmati bersama seekor ayam penuh diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        ms: {
+          name: "Kabsa 1 Ekor Ayam Berempah",
+          catLabel: "Keluarga",
+          desc: "Nasi basmati bersama seekor ayam penuh diperap rempah rahsia ZAD, khas untuk membangkitkan selera."
+        },
+        ar: {
+          name: "كبسة دجاجة كاملة بالبهارات",
+          catLabel: "عائلي",
+          desc: "أرز بسمتي مع دجاجة كاملة متبلة ببهارات زاد الخاصة."
+        }
       },
       {
         id: "camping-single",
-        name: "Kabsa Camping – Single",
         price: 25.00,
         category: "camping",
-        catLabel: "Camping Foil",
-        desc: "Nasi basmati dimasak dengan rempah camping khas Zad, potongan ayam, dan sedikit sayuran, dihidang dalam bungkusan foil."
+        ms: {
+          name: "Kabsa Camping – Single",
+          catLabel: "Camping Foil",
+          desc: "Nasi basmati dimasak dengan rempah camping khas Zad, potongan ayam, dan sedikit sayuran, dihidang dalam bungkusan foil."
+        },
+        ar: {
+          name: "كبسة كامبينج – فردي",
+          catLabel: "فويل كامبينج",
+          desc: "أرز بسمتي مطهو ببهارات الكامبينج الخاصة مع قطع دجاج وخضار، يُقدم في عبوة فويل حافظة للحرارة."
+        }
       },
       {
         id: "camping-double",
-        name: "Kabsa Camping – Double",
         price: 50.00,
         category: "camping",
-        catLabel: "Camping Foil",
-        desc: "Set hidangan untuk dua orang dalam bungkusan foil besar, dua potong ayam, nasi tambahan, dan sos istimewa."
+        ms: {
+          name: "Kabsa Camping – Double",
+          catLabel: "Camping Foil",
+          desc: "Set hidangan untuk dua orang dalam bungkusan foil besar, dua potong ayam, nasi tambahan, dan sos istimewa."
+        },
+        ar: {
+          name: "كبسة كامبينج – لشخصين (Double)",
+          catLabel: "فويل كامبينج",
+          desc: "وجبة لشخصين في عبوة فويل كبيرة، قطعتا دجاج، أرز إضافي، وصوص خاص."
+        }
       },
       {
         id: "camping-family",
-        name: "Kabsa Camping – Family (4 Pax)",
         price: 95.00,
         category: "camping",
-        catLabel: "Camping Family",
-        desc: "Hidangan keluarga besar dalam dua bungkusan foil besar, satu ekor ayam penuh, nasi basmati berlimpah, salad, dan sos istimewa."
+        ms: {
+          name: "Kabsa Camping – Family (4 Pax)",
+          catLabel: "Camping Family",
+          desc: "Hidangan keluarga besar dalam dua bungkusan foil besar, satu ekor ayam penuh, nasi basmati berlimpah, salad, dan sos istimewa."
+        },
+        ar: {
+          name: "كبسة كامبينج – عائلي (4 أفراد)",
+          catLabel: "كامبينج عائلي",
+          desc: "وجبة عائلية كبيرة في عبوتي فويل كبيرتين، دجاجة كاملة، أرز بسمتي وفير، سلطة، وصوص خاص."
+        }
       }
     ];
 
     const state = {
+      lang: "ms",
       activeCat: "semua",
       cart: {},
-      orderType: "Ambil Sendiri"
+      orderTypeKey: "pickup"
     };
 
     const menuGrid = document.getElementById("menuGrid");
+    const tabsContainer = document.getElementById("tabsContainer");
+    const orderTypesContainer = document.getElementById("orderTypesContainer");
     const cartBar = document.getElementById("cartBar");
     const cartCountLabel = document.getElementById("cartCountLabel");
     const cartTotalBar = document.getElementById("cartTotalBar");
@@ -1029,6 +1245,104 @@
 
     function formatRM(val) {
       return "RM " + val.toFixed(2);
+    }
+
+    function t() {
+      return I18N[state.lang];
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      const tr = t();
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = tr.dir;
+      document.title = tr.pageTitle;
+
+      document.getElementById("btnLangMs").classList.toggle("active", lang === "ms");
+      document.getElementById("btnLangAr").classList.toggle("active", lang === "ar");
+
+      document.getElementById("brandTitle").textContent = tr.brandTitle;
+      document.getElementById("brandTagline").textContent = tr.brandTagline;
+      document.getElementById("pillars").innerHTML = tr.pillars.map(p => `<span>${p}</span>`).join("");
+      document.getElementById("badgeMenu").textContent = tr.badgeMenu;
+      document.getElementById("badgeLoc").textContent = tr.badgeLoc;
+
+      document.getElementById("menuTitle").textContent = tr.menuTitle;
+      document.getElementById("menuSub").textContent = tr.menuSub;
+
+      document.getElementById("infoTitle").textContent = tr.infoTitle;
+      document.getElementById("addrTitle").textContent = tr.addrTitle;
+      document.getElementById("addrBody").innerHTML = tr.addrBody;
+      document.getElementById("addrLink").textContent = tr.addrLink;
+      document.getElementById("hoursTitle").textContent = tr.hoursTitle;
+      document.getElementById("hoursBody").innerHTML = tr.hoursBody;
+      document.getElementById("hoursExtra").textContent = tr.hoursExtra;
+      document.getElementById("contactTitle").textContent = tr.contactTitle;
+      document.getElementById("contactPhoneLabel").textContent = tr.contactPhoneLabel;
+
+      const waLink = document.getElementById("contactWaLink");
+      waLink.textContent = tr.contactWaLink;
+      waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(tr.contactWaQuery)}`;
+
+      document.getElementById("contactFbLink").textContent = tr.contactFbLink;
+      document.getElementById("footerText").textContent = tr.footerText;
+
+      document.getElementById("openModalBtn").textContent = tr.checkoutBtn;
+      document.getElementById("modalTitle").textContent = tr.modalTitle;
+      document.getElementById("modalSubtitle").textContent = tr.modalSubtitle;
+      document.getElementById("selectedLabel").textContent = tr.selectedLabel;
+      document.getElementById("clearCartBtn").textContent = tr.clearCart;
+      document.getElementById("nameLabel").textContent = tr.nameLabel;
+      custName.placeholder = tr.namePlaceholder;
+      document.getElementById("orderTypeLabel").textContent = tr.orderTypeLabel;
+      document.getElementById("addressLabel").textContent = tr.addressLabel;
+      custAddress.placeholder = tr.addressPlaceholder;
+      document.getElementById("notesLabel").textContent = tr.notesLabel;
+      custNotes.placeholder = tr.notesPlaceholder;
+      document.getElementById("totalLabel").textContent = tr.totalLabel;
+      document.getElementById("waBtnText").textContent = tr.waBtnText;
+      document.getElementById("copyOrderBtn").textContent = tr.copyBtnText;
+
+      renderTabs();
+      renderOrderTypes();
+      renderMenu();
+      renderCartUI();
+      if (modalBackdrop.classList.contains("open")) {
+        renderModalItems();
+      }
+    }
+
+    function renderTabs() {
+      const tr = t();
+      const keys = ["semua", "individu", "kongsi", "camping"];
+      tabsContainer.innerHTML = keys.map(k => `
+        <button class="tab-btn ${state.activeCat === k ? "active" : ""}" type="button" onclick="selectCat('${k}')">
+          ${tr.tabs[k]}
+        </button>
+      `).join("");
+    }
+
+    function selectCat(cat) {
+      state.activeCat = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderOrderTypes() {
+      const tr = t();
+      orderTypesContainer.innerHTML = tr.orderTypes.map(ot => `
+        <button type="button" class="type-btn ${state.orderTypeKey === ot.key ? "active" : ""}" onclick="selectOrderType('${ot.key}')">
+          ${ot.label}
+        </button>
+      `).join("");
+      addressGroup.style.display = state.orderTypeKey === "delivery" ? "flex" : "none";
+    }
+
+    function selectOrderType(key) {
+      state.orderTypeKey = key;
+      renderOrderTypes();
+      updateWhatsAppHref();
     }
 
     function getCartSummary() {
@@ -1047,32 +1361,35 @@
     }
 
     function buildWhatsAppMessage() {
+      const tr = t();
       const { items, total } = getCartSummary();
       const name = custName.value.trim();
       const address = custAddress.value.trim();
       const notes = custNotes.value.trim();
+      const orderTypeObj = tr.orderTypes.find(o => o.key === state.orderTypeKey) || tr.orderTypes[0];
 
       let lines = [
-        "Assalamualaikum ZAD SIGNATURE! 🍽️",
-        "Saya ingin membuat pesanan:",
+        tr.waGreeting,
+        tr.waIntro,
         ""
       ];
 
       items.forEach((item, idx) => {
-        lines.push(`${idx + 1}. ${item.name}`);
+        const localizedName = item[state.lang].name;
+        lines.push(`${idx + 1}. ${localizedName}`);
         lines.push(`   ${item.qty} x ${formatRM(item.price)} = ${formatRM(item.qty * item.price)}`);
       });
 
       lines.push("");
-      lines.push(`*Jumlah Keseluruhan: ${formatRM(total)}*`);
-      lines.push(`*Jenis Pesanan:* ${state.orderType}`);
-      if (name) lines.push(`*Nama:* ${name}`);
-      if (state.orderType === "Penghantaran" && address) {
-        lines.push(`*Alamat:* ${address}`);
+      lines.push(`*${tr.waTotal}: ${formatRM(total)}*`);
+      lines.push(`*${tr.waType}:* ${orderTypeObj.label}`);
+      if (name) lines.push(`*${tr.waName}:* ${name}`);
+      if (state.orderTypeKey === "delivery" && address) {
+        lines.push(`*${tr.waAddress}:* ${address}`);
       }
-      if (notes) lines.push(`*Catatan:* ${notes}`);
+      if (notes) lines.push(`*${tr.waNotes}:* ${notes}`);
       lines.push("");
-      lines.push("Terima kasih!");
+      lines.push(tr.waThanks);
 
       return lines.join("\n");
     }
@@ -1097,29 +1414,31 @@
     }
 
     function renderMenu() {
+      const tr = t();
       const filtered = state.activeCat === "semua"
         ? MENU_ITEMS
         : MENU_ITEMS.filter(i => i.category === state.activeCat);
 
       menuGrid.innerHTML = filtered.map(item => {
         const qty = state.cart[item.id] || 0;
+        const loc = item[state.lang];
         return `
           <article class="menu-card ${qty > 0 ? "in-cart" : ""}">
             <div>
-              <span class="cat-pill">${item.catLabel}</span>
+              <span class="cat-pill">${loc.catLabel}</span>
               <div class="card-top">
-                <h3 class="item-name">${item.name}</h3>
+                <h3 class="item-name">${loc.name}</h3>
                 <span class="item-price">${formatRM(item.price)}</span>
               </div>
-              <p class="item-desc" style="margin-top:8px;">${item.desc}</p>
+              <p class="item-desc" style="margin-top:8px;">${loc.desc}</p>
             </div>
             <div class="card-actions">
               ${qty === 0
-                ? `<button class="btn-add" type="button" onclick="changeQty('${item.id}', 1)">+ Tambah</button>`
+                ? `<button class="btn-add" type="button" onclick="changeQty('${item.id}', 1)">${tr.addBtn}</button>`
                 : `<div class="qty-control">
-                     <button class="qty-btn minus" type="button" aria-label="Kurang" onclick="changeQty('${item.id}', -1)">−</button>
+                     <button class="qty-btn minus" type="button" aria-label="Minus" onclick="changeQty('${item.id}', -1)">−</button>
                      <span class="qty-val">${qty}</span>
-                     <button class="qty-btn plus" type="button" aria-label="Tambah" onclick="changeQty('${item.id}', 1)">+</button>
+                     <button class="qty-btn plus" type="button" aria-label="Plus" onclick="changeQty('${item.id}', 1)">+</button>
                    </div>`
               }
             </div>
@@ -1129,8 +1448,9 @@
     }
 
     function renderCartUI() {
+      const tr = t();
       const { count, total } = getCartSummary();
-      cartCountLabel.textContent = `${count} hidangan dipilih`;
+      cartCountLabel.textContent = tr.itemsSelected(count);
       cartTotalBar.textContent = formatRM(total);
       modalTotal.textContent = formatRM(total);
 
@@ -1145,21 +1465,24 @@
 
     function renderModalItems() {
       const { items } = getCartSummary();
-      cartItemsList.innerHTML = items.map(item => `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-calc">
-              ${formatRM(item.price)} × ${item.qty} = <strong>${formatRM(item.price * item.qty)}</strong>
+      cartItemsList.innerHTML = items.map(item => {
+        const loc = item[state.lang];
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${loc.name}</div>
+              <div class="cart-item-calc">
+                ${formatRM(item.price)} × ${item.qty} = <strong>${formatRM(item.price * item.qty)}</strong>
+              </div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn minus" type="button" onclick="changeQty('${item.id}', -1)">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn plus" type="button" onclick="changeQty('${item.id}', 1)">+</button>
             </div>
           </div>
-          <div class="qty-control">
-            <button class="qty-btn minus" type="button" onclick="changeQty('${item.id}', -1)">−</button>
-            <span class="qty-val">${item.qty}</span>
-            <button class="qty-btn plus" type="button" onclick="changeQty('${item.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
       updateWhatsAppHref();
     }
 
@@ -1168,16 +1491,6 @@
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2400);
     }
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.activeCat = btn.dataset.cat;
-        renderMenu();
-      });
-    });
 
     // Modal controls
     document.getElementById("openModalBtn").addEventListener("click", () => {
@@ -1199,17 +1512,6 @@
       renderCartUI();
     });
 
-    // Order type buttons
-    document.querySelectorAll(".type-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.orderType = btn.dataset.type;
-        addressGroup.style.display = state.orderType === "Penghantaran" ? "flex" : "none";
-        updateWhatsAppHref();
-      });
-    });
-
     // Live update WhatsApp link on input
     [custName, custAddress, custNotes].forEach(el => {
       el.addEventListener("input", updateWhatsAppHref);
@@ -1220,7 +1522,7 @@
       const msg = buildWhatsAppMessage();
       try {
         await navigator.clipboard.writeText(msg);
-        showToast("Teks pesanan telah disalin!");
+        showToast(t().toastCopied);
       } catch {
         const ta = document.createElement("textarea");
         ta.value = msg;
@@ -1228,12 +1530,12 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast("Teks pesanan telah disalin!");
+        showToast(t().toastCopied);
       }
     });
 
-    renderMenu();
-    renderCartUI();
+    // Initialize default language (Malay)
+    setLanguage("ms");
   </script>
 </body>
 </html>
